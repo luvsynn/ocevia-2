@@ -2,22 +2,19 @@
 import Link from "next/link"
 import { useState } from "react"
 import {
-  Activity,
   ArrowRight,
   ArrowUpRight,
-  CalendarDays,
-  Users,
-  LayoutDashboard,
-  Shield,
-  Settings,
   ChartNoAxesColumn,
   Waves,
-  Clock3,
-  ChevronDown,
 } from "lucide-react"
 export function Current() {
   return (
-    <svg className="current" viewBox="0 0 1440 610" preserveAspectRatio="none" aria-hidden>
+    <svg
+      className="current"
+      viewBox="0 0 1440 610"
+      preserveAspectRatio="none"
+      aria-hidden
+    >
       <defs>
         <linearGradient id="sea">
           <stop stopColor="#407cff" />
@@ -59,12 +56,29 @@ export function Graph({ values }: { values: number[] }) {
   const d = pts.reduce(
     (s, [x, y], i) =>
       i
-        ? s + " C" + (x - 32) + " " + pts[i - 1][1] + " " + (x - 38) + " " + y + " " + x + " " + y
+        ? s +
+          " C" +
+          (x - 32) +
+          " " +
+          pts[i - 1][1] +
+          " " +
+          (x - 38) +
+          " " +
+          y +
+          " " +
+          x +
+          " " +
+          y
         : "M0 " + y,
     "",
   )
   return (
-    <svg viewBox="-6 0 432 128" width="100%" role="img" aria-label={"Daily totals " + values.join(", ")}>
+    <svg
+      viewBox="-6 0 432 128"
+      width="100%"
+      role="img"
+      aria-label={"Daily totals " + values.join(", ")}
+    >
       <defs>
         <linearGradient id="area" x1="0" x2="0" y1="0" y2="1">
           <stop stopColor="#297bff" stopOpacity=".55" />
@@ -72,12 +86,25 @@ export function Graph({ values }: { values: number[] }) {
         </linearGradient>
       </defs>
       {[15, 47, 79, 111].map((y) => (
-        <path key={y} d={"M0 " + y + "H420"} stroke="#293e5a" strokeDasharray="4 5" />
+        <path
+          key={y}
+          d={"M0 " + y + "H420"}
+          stroke="#293e5a"
+          strokeDasharray="4 5"
+        />
       ))}
       <path fill="url(#area)" d={d + " L420 125H0Z"} />
       <path d={d} stroke="#50abff" strokeWidth="3" fill="none" />
       {pts.map(([x, y], i) => (
-        <circle key={i} cx={x} cy={y} r={4} stroke="#91e8ff" strokeWidth={2} fill="#2168e4">
+        <circle
+          key={i}
+          cx={x}
+          cy={y}
+          r={4}
+          stroke="#91e8ff"
+          strokeWidth={2}
+          fill="#2168e4"
+        >
           <title>{values[i]}</title>
         </circle>
       ))}
@@ -97,16 +124,14 @@ export function OceanHero() {
       <div className="split">
         <div className="pitch">
           <small>
-            <Waves size={18} /> Roblox community management
+            <Waves size={18} /> Built for Roblox communities
           </small>
           <h1>
             Your team.
             <br />
             <em>In sync.</em>
           </h1>
-          <p>
-            Run shifts, host sessions, and manage Roblox ranks from one workspace connected to Discord.
-          </p>
+          <p>Manage shifts, sessions, and ranks across Roblox and Discord.</p>
           <div className="actions">
             <Link prefetch={false} className="go" href="/signup">
               Get started free <ArrowRight size={18} />
@@ -118,21 +143,19 @@ export function OceanHero() {
         </div>
         <div className="preview">
           <div className="mock">
-            <aside>
-              <Waves />
-              {[LayoutDashboard, Users, Activity, CalendarDays, Shield, Settings].map((I, i) => (
-                <I key={i} />
-              ))}
-            </aside>
             <div className="mp">
               <div className="flex items-center gap-2">
-                <span className="crest">A</span>Azure Studios <ChevronDown size={13} />
-                <span className="demoTag">Demo</span>
+                <span className="crest">A</span>Azure Studios
+                <span className="demoTag">Preview</span>
               </div>
-              <h2>Overview</h2>
+
               <div className="metrics">
                 {["Total staff", "On shift", "Quota met"].map((x, i) => (
-                  <button key={x} aria-pressed={metric === i} onClick={() => set(i)}>
+                  <button
+                    key={x}
+                    aria-pressed={metric === i}
+                    onClick={() => set(i)}
+                  >
                     {x}
                     <b>{["128", "12", "86%"][i]}</b>
                   </button>
@@ -141,7 +164,11 @@ export function OceanHero() {
               <article>
                 <div className="flex items-center gap-2">
                   <ChartNoAxesColumn size={16} />
-                  {["Staff activity", "Active shifts", "Quota completion"][metric]}
+                  {
+                    ["Staff activity", "Active shifts", "Quota completion"][
+                      metric
+                    ]
+                  }
                   <span className="ml-auto font-normal">Last 7 days</span>
                 </div>
                 <Graph values={data[metric]} />
@@ -151,10 +178,6 @@ export function OceanHero() {
                   ))}
                 </div>
               </article>
-              <div className="flex items-center gap-2">
-                <Clock3 size={16} />
-                Staff training <span className="ml-auto">Today, 4:00 PM</span>
-              </div>
             </div>
           </div>
         </div>

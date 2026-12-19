@@ -11,7 +11,7 @@ export function ClosingCta() {
     <Frame innerClassName="relative isolate overflow-hidden">
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(60%_90%_at_100%_100%,var(--primary)_0%,transparent_70%)]" />
       <Reveal className="px-5 pb-24 pt-16 sm:px-10 md:pb-32 md:pt-20">
-        <img src={site.logo} alt="" className="size-12" />
+        <img src={site.logo} alt="" className="size-12 rounded-full" />
         <h2 className="mt-9 text-balance text-4xl font-medium tracking-[-0.045em] md:text-[3.75rem] md:leading-[1.06]">{c.title}</h2>
         <p className="mt-6 max-w-[30rem] text-pretty text-[17px] leading-relaxed text-muted-foreground">{c.description}</p>
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">

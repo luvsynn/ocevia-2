@@ -1,5 +1,6 @@
 "use client"
 import Link from "next/link"
+import Image from "next/image"
 import { useEffect, useState, FormEvent, ReactNode } from "react"
 import {
   Activity,
@@ -10,7 +11,6 @@ import {
   Shield,
   Settings,
   ChartNoAxesColumn,
-  Waves,
   Clock3,
   ChevronDown,
   PanelLeft,
@@ -41,7 +41,7 @@ import {
 } from "../../shared/model"
 import { Graph } from "./ocean-hero"
 import { Applications } from "./forms"
-import { pages } from "@/config/site"
+import { site, pages } from "@/config/site"
 type Group = { id: string; name: string; rank: number; exists: boolean }
 const links = {
   Overview: LayoutDashboard,
@@ -150,7 +150,10 @@ function sample() {
   return w
 }
 export async function request(p: Input | FormData, path = "/api/ocean") {
-  const r = await fetch(path, { method: "POST", body: p instanceof FormData ? p : JSON.stringify(p) })
+  const r = await fetch(path, {
+    method: "POST",
+    body: p instanceof FormData ? p : JSON.stringify(p),
+  })
   const result = await r.json()
   if (!r.ok) throw Error(result.error || "Request failed.")
   return result
@@ -240,7 +243,11 @@ export function WorkspacesApp({
           rankCheck(next, m, t, Number(p.rank))
           t.rank = Number(p.rank)
           t.role = "Rank " + t.rank
-          next.log.unshift({ time: Date.now(), user: id, text: "Changed " + t.name + " to " + t.rank })
+          next.log.unshift({
+            time: Date.now(),
+            user: id,
+            text: "Changed " + t.name + " to " + t.rank,
+          })
         } else change(next, m, p)
         set(next)
         say("Updated demo. Reload to reset.")
@@ -303,7 +310,7 @@ export function WorkspacesApp({
       <div className="desk band">
         <div className="row spread">
           <Link prefetch={false} href="/" className="row">
-            <Waves />
+            <Image src={site.logo} alt="" width={38} height={38} className="rounded-full" />
             Ocevia
           </Link>
           {logout}
@@ -337,7 +344,13 @@ export function WorkspacesApp({
                 {linked && (
                   <button
                     onClick={async () => {
-                      if ((await fetch("/api/auth/discord/unlink", { method: "POST" })).ok)
+                      if (
+                        (
+                          await fetch("/api/auth/discord/unlink", {
+                            method: "POST",
+                          })
+                        ).ok
+                      )
                         location.reload()
                     }}
                   >
@@ -426,7 +439,11 @@ export function WorkspacesApp({
                 <Fields
                   label="Confirm attendance"
                   submit={(_, f) =>
-                    act({ action: "attendance", id: e.id, attendees: f.getAll("attendee") })
+                    act({
+                      action: "attendance",
+                      id: e.id,
+                      attendees: f.getAll("attendee"),
+                    })
                   }
                 >
                   {rows
@@ -458,7 +475,12 @@ export function WorkspacesApp({
       />
       <div className="row spread">
         {days.map((d) => (
-          <p key={d}>{new Date(d).toLocaleDateString("en", { weekday: "short", timeZone: "UTC" })}</p>
+          <p key={d}>
+            {new Date(d).toLocaleDateString("en", {
+              weekday: "short",
+              timeZone: "UTC",
+            })}
+          </p>
         ))}
       </div>
     </div>
@@ -500,7 +522,12 @@ export function WorkspacesApp({
               <span
                 className="initial"
                 style={
-                  m.avatar ? { backgroundImage: "url(" + m.avatar + ")", backgroundSize: "cover" } : {}
+                  m.avatar
+                    ? {
+                        backgroundImage: "url(" + m.avatar + ")",
+                        backgroundSize: "cover",
+                      }
+                    : {}
                 }
               >
                 {!m.avatar && m.name[0]}
@@ -532,7 +559,7 @@ export function WorkspacesApp({
       <aside>
         <div className="row spread">
           <Link prefetch={false} href="/" className="row word">
-            <Waves />
+            <Image src={site.logo} alt="" width={38} height={38} className="rounded-full" />
             <span>Ocevia</span>
           </Link>
           <button className="mobileOnly" onClick={() => open(false)} aria-label="Close">
@@ -631,7 +658,7 @@ export function WorkspacesApp({
               <>
                 {tab === "Overview" && (
                   <>
-                    <div className="trio">
+                    <div className="trio summary-stats">
                       {[
                         ["Staff", rows.length],
                         ["On shift", active.length],
@@ -670,7 +697,10 @@ export function WorkspacesApp({
                         Applications awaiting review →
                       </button>
                     )}
-                    {history}
+                    <details className="activity-fold">
+                      <summary>Recent activity</summary>
+                      {history}
+                    </details>
                   </>
                 )}
                 {tab === "Analytics" && (
@@ -718,7 +748,11 @@ export function WorkspacesApp({
                         <Fields
                           label="Schedule"
                           submit={(p) =>
-                            act({ ...p, action: "schedule", time: Date.parse(String(p.time)) })
+                            act({
+                              ...p,
+                              action: "schedule",
+                              time: Date.parse(String(p.time)),
+                            })
                           }
                         >
                           <label>
@@ -821,7 +855,13 @@ export function WorkspacesApp({
                                     {[true, false].map((x) => (
                                       <button
                                         key={String(x)}
-                                        onClick={() => act({ action: "resolve", id: c.id, overturn: x })}
+                                        onClick={() =>
+                                          act({
+                                            action: "resolve",
+                                            id: c.id,
+                                            overturn: x,
+                                          })
+                                        }
                                       >
                                         {x ? "Overturn" : "Uphold"}
                                       </button>
@@ -869,7 +909,13 @@ export function WorkspacesApp({
                           <summary>{r ? r.rank + " · " + r.name : "＋ Map a rank"}</summary>
                           <Fields
                             label="Save role"
-                            submit={(p, f) => act({ ...p, action: "role", rights: f.getAll("rights") })}
+                            submit={(p, f) =>
+                              act({
+                                ...p,
+                                action: "role",
+                                rights: f.getAll("rights"),
+                              })
+                            }
                           >
                             <label>
                               Role name

@@ -24,8 +24,8 @@ export function AuthCard({ badge, title, subtitle, button, note, error, foot }: 
                 className="ring-pulse absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-brand/25" />
             ))}
           </div>
-          <div className="absolute left-1/2 top-[3.6rem] flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-2xl border border-brand/30 bg-primary shadow-[0_0_40px_-6px_var(--glow)]">
-            <img src={site.logo} alt="" className="size-8" />
+          <div className="absolute left-1/2 top-[3.6rem] flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 overflow-hidden">
+            <img src={site.logo} alt="" className="size-14" />
           </div>
           <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-surface to-transparent" />
         </div>

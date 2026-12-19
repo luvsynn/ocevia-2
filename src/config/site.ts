@@ -6,7 +6,7 @@ const L = (label: string, href: string) => ({ label, href })
 export const site = {
   name: "Ocevia",
   url: "https://ocevia.cc",
-  logo: "/placeholders/logo.svg",
+  logo: "/ocevia.png",
   meta: {
     title: "Ocevia · A home for your Roblox community",
     description: "Ranks, activity, sessions and moderation for your Roblox community, all in Ocevia.",
@@ -22,11 +22,11 @@ export const site = {
         links: [
           { title: "Workspaces", description: "Staff, roles and permissions", href: "/product/workspaces", icon: "users" },
           { title: "Activity", description: "Shift tracking and weekly goals", href: "/product/activity", icon: "activity" },
-          { title: "Sessions", description: "Shifts, trainings, time off", href: "/product/sessions", icon: "calendar" },
-          { title: "Moderation", description: "Cases, bans and appeals", href: "/product/moderation", icon: "shield" },
+          { title: "Sessions", description: "Schedule training and confirm attendance", href: "/product/sessions", icon: "calendar" },
+          { title: "Moderation", description: "Manage cases and appeals", href: "/product/moderation", icon: "shield" },
           { title: "Discord bot", description: "Verification and role sync", href: "/product/discord-bot", icon: "message" },
           { title: "Applications", description: "Build forms and review applicants", href: "/product/applications", icon: "clipboard" },
-          { title: "Ranking", description: "Automated promotions", href: "/product/ranking", icon: "trophy" },
+          { title: "Ranking", description: "Change ranks from the web, Discord or in game", href: "/product/ranking", icon: "trophy" },
           { title: "Selling", description: "Open a shop on Ocevia", href: "/product/selling", icon: "store" },
         ],
       },

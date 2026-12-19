@@ -7,10 +7,10 @@
 
 :root {
   --radius: 0.625rem;
-  --background: #070d19;
+  --background: #090b10;
   --foreground: #f4f4f5;
-  --surface: #0d1729;
-  --popover: #070d19;
+  --surface: #11141b;
+  --popover: #090b10;
   --popover-foreground: #f4f4f5;
   --primary: #215ad8;
   --brand: #84c7ff;
@@ -18,10 +18,10 @@
   --secondary: #142441;
   --secondary-foreground: #f4f4f5;
   --muted: #112038;
-  --muted-foreground: #a4b6ce;
-  --accent: #20334d;
+  --muted-foreground: #a4a9b7;
+  --accent: #262a34;
   --accent-foreground: #ffffff;
-  --border: #20334d;
+  --border: #262a34;
   --ring: #84c7ff;
   --glow: #2d46c8;
   --glow-soft: #84c7ff1f;
