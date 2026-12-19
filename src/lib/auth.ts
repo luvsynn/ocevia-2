@@ -1,3 +1,4 @@
+import {manual} from "./ocean"
 import { cookies } from "next/headers"
 import { SignJWT, jwtVerify } from "jose"
 import { env, isProd } from "./env"
@@ -27,6 +28,7 @@ export async function getSession(): Promise<Session | null> {
   try {
     const { payload } = await jwtVerify(token, key(), { algorithms: ["HS256"] })
     if (payload.adm !== true || !payload.sub) return null
+    if(!(await manual(payload.sub)))return null
     return { id: payload.sub, name: String(payload.n ?? "Admin"), avatar: payload.a ? String(payload.a) : undefined }
   } catch {
     return null

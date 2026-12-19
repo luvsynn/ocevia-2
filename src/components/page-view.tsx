@@ -1,3 +1,4 @@
+import {Current} from "./ocean-hero"
 import Link from "next/link"
 import { Check, ChevronRight } from "lucide-react"
 import { site, type PageData } from "@/config/site"
@@ -33,7 +34,7 @@ function Header({ page }: { page: PageData }) {
   return (
     <Frame innerClassName="relative isolate overflow-hidden px-5 pb-14 pt-10 sm:px-10 md:pb-20 md:pt-14">
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(55%_110%_at_100%_0%,var(--primary)_0%,transparent_70%)]" />
-      <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[13px] text-muted-foreground">
+      <div aria-hidden className="absolute inset-0 -z-10 opacity-25 isolate"><Current/></div><nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[13px] text-muted-foreground">
         <Link href="/" className="flex min-h-9 items-center hover:text-foreground">Home</Link><ChevronRight aria-hidden className="size-3.5" /><span>{page.eyebrow}</span>
       </nav>
       <div className={cn(rise, "mt-10 md:mt-14")}><Badge>{page.eyebrow}</Badge></div>
@@ -68,15 +69,15 @@ export function PageView({ page, path }: { page: PageData; path: string }) {
         </Frame>
       )}
       {page.kind === "pricing" && (
-        <Frame innerClassName="grid gap-px bg-border lg:grid-cols-3">
+        <Frame innerClassName="grid gap-5 lg:grid-cols-3">
           {page.plans.map((p, i) => (
-            <div key={p.name} className={cn("relative bg-surface", p.featured && "bg-gradient-to-b from-primary to-surface")}>
+            <div key={p.name} className={cn("relative rounded-2xl overflow-hidden border bg-surface", p.featured && "bg-gradient-to-b from-primary to-surface")}>
               {p.featured && <span aria-hidden className="absolute inset-x-0 top-0 h-px bg-brand" />}
               <Reveal delay={i * 90} className="flex h-full flex-col px-5 py-10 sm:px-9 md:py-14">
                 <h2 className="text-[17px] font-medium">{p.name}</h2>
                 <p className="mt-2 text-sm text-muted-foreground">{p.description}</p>
                 <p className="mt-8 text-5xl font-medium tracking-[-0.045em]">{p.price}<span className="ml-2 text-sm font-normal tracking-normal text-muted-foreground">/ month</span></p>
-                <Button asChild size="lg" variant={p.featured ? "default" : "secondary"} className="mt-8 h-11"><Link href="/signup">Choose {p.name}</Link></Button>
+                <Button asChild size="lg" variant={p.featured ? "default" : "secondary"} className="mt-8 h-11"><Link href={i?"/contact":"/signup"}>{i?"Ask about "+p.name:"Start free"}</Link></Button>
                 <ul className="mt-9 space-y-3.5 border-t border-dashed pt-8 text-sm">{p.features.map(f => <li key={f} className="flex gap-3"><Check aria-hidden className="size-5 shrink-0 text-brand" />{f}</li>)}</ul>
               </Reveal>
             </div>

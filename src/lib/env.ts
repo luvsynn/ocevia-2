@@ -23,6 +23,6 @@ export const env = {
 }
 
 export const loginConfigured = () => !!(env.clientId() && env.clientSecret() && env.authSecret().length >= 32)
-export const adminRuleConfigured = () => !!(env.guildId() || env.adminIds().length)
+export const adminRuleConfigured = () => !!env.adminIds().length
 
 export const robloxLoginConfigured = () => !!(env.robloxClientId() && env.robloxClientSecret() && env.authSecret().length >= 32)

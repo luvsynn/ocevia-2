@@ -1,0 +1,9 @@
+primary_region = "iad"
+[build]
+  dockerfile = "bot/Dockerfile"
+[processes]
+  worker = "node --import tsx bot/index.ts"
+[[vm]]
+  memory = "512mb"
+  cpu_kind = "shared"
+  cpus = 1

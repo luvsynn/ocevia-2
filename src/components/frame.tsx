@@ -4,8 +4,8 @@ import { RevealText } from "@/components/reveal"
 /** Full-bleed band with the bordered center column shared by every section and page. */
 export function Frame({ className, innerClassName, children }: { className?: string; innerClassName?: string; children: React.ReactNode }) {
   return (
-    <section className={cn("border-b px-3 sm:px-6", className)}>
-      <div className={cn("mx-auto max-w-[74rem] border-x", innerClassName)}>{children}</div>
+    <section className={cn("sea-frame px-3 sm:px-6", className)}>
+      <div className={cn("mx-auto max-w-[74rem]", innerClassName)}>{children}</div>
     </section>
   )
 }
@@ -31,7 +31,7 @@ export function SectionHeading({ eyebrow, title, description }: { eyebrow: strin
 }
 
 /** Cell in a dashed grid. Wrap cells in <CellGrid> so outer edges are clipped. */
-export const cell = "border-b border-r border-dashed bg-surface"
+export const cell = "rounded-2xl border bg-surface"
 export function CellGrid({ className, children }: { className?: string; children: React.ReactNode }) {
-  return <div className="overflow-hidden border-t"><div className={cn("-mb-px -mr-px grid", className)}>{children}</div></div>
+  return <div className="overflow-hidden"><div className={cn("gap-4 grid pb-8", className)}>{children}</div></div>
 }

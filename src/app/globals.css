@@ -1,38 +1,38 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "@fontsource-variable/inter";
+@import "@fontsource-variable/geist";
 @import "lenis/dist/lenis.css";
 
 @custom-variant dark (&:is(.dark *));
 
 :root {
   --radius: 0.625rem;
-  --background: #0b0b0e;
+  --background: #070d19;
   --foreground: #f4f4f5;
-  --surface: #111114;
-  --popover: #0b0b0e;
+  --surface: #0d1729;
+  --popover: #070d19;
   --popover-foreground: #f4f4f5;
-  --primary: #0f1c5c;
-  --brand: #8ea2ff;
+  --primary: #215ad8;
+  --brand: #84c7ff;
   --primary-foreground: #ffffff;
-  --secondary: #1b1b1e;
+  --secondary: #142441;
   --secondary-foreground: #f4f4f5;
-  --muted: #18181b;
-  --muted-foreground: #9f9fa7;
-  --accent: #222226;
+  --muted: #112038;
+  --muted-foreground: #a4b6ce;
+  --accent: #20334d;
   --accent-foreground: #ffffff;
-  --border: #222226;
-  --ring: #8ea2ff;
+  --border: #20334d;
+  --ring: #84c7ff;
   --glow: #2d46c8;
-  --glow-soft: #8ea2ff1f;
-  --dot-glow: #8ea2ff66;
-  --primary-hover: #17297f;
+  --glow-soft: #84c7ff1f;
+  --dot-glow: #84c7ff66;
+  --primary-hover: #2868f7;
   --cell-hover: #10121d;
 }
 
 @theme inline {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --color-brand: var(--brand);
   --color-background: var(--background);
   --color-foreground: var(--foreground);

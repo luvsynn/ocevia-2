@@ -1,0 +1,7 @@
+*
+!package.json
+!package-lock.json
+!bot/
+!bot/index.ts
+!bot/Dockerfile
+bot/.env*

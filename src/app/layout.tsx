@@ -6,6 +6,7 @@ import { ChromeGate } from "@/components/chrome-gate"
 import { Footer } from "@/components/sections/footer"
 import { SmoothScroll } from "@/components/smooth-scroll"
 import "./globals.css"
+import "./ocean.css"
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

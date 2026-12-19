@@ -33,26 +33,6 @@ export async function exchangeCode(code: string, redirectUri: string): Promise<s
 
 export const fetchUser = (token: string) => dj<DiscordUser>(`${env.discordApi()}/users/@me`, { headers: { Authorization: `Bearer ${token}` } })
 
-export async function fetchIdentity(token: string) {
-  const h = { Authorization: `Bearer ${token}` }
-  const [user, guilds] = await Promise.all([
-    dj<DiscordUser>(`${env.discordApi()}/users/@me`, { headers: h }),
-    dj<{ id: string; owner?: boolean; permissions?: string }[]>(`${env.discordApi()}/users/@me/guilds`, { headers: h }),
-  ])
-  return { user, guilds }
-}
-
-/** Admin = owner or Administrator permission in the configured server, or listed in ADMIN_DISCORD_IDS. */
-export function isAdmin(userId: string, guilds: { id: string; owner?: boolean; permissions?: string }[]) {
-  if (env.adminIds().includes(userId)) return true
-  const gid = env.guildId()
-  if (!gid) return false
-  const g = guilds.find(x => x.id === gid)
-  if (!g) return false
-  if (g.owner) return true
-  try { return (BigInt(g.permissions ?? "0") & BigInt(8)) !== BigInt(0) } catch { return false }
-}
-
 export type DiscordLookup =
   | { ok: true; verified: true; username: string; id: string; displayName?: string; avatar: string }
   | { ok: true; verified: false; username: string }

@@ -10,7 +10,7 @@ const errors: Record<string, string> = {
   state: "That sign-in link expired. Please try again.",
   cancelled: "Sign-in was cancelled.",
   discord: "Discord didn't answer. Please try again in a moment.",
-  denied: "That Discord account doesn't have Administrator access in the Ocevia server.",
+  denied: "This account has not been granted Ocevia administrator access.",
 }
 
 export default async function AdminLogin({ searchParams }: { searchParams: Promise<{ error?: string }> }) {

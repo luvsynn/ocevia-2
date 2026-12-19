@@ -1,7 +1,8 @@
+import {manual,linkDiscord} from "@/lib/ocean"
 import { NextResponse } from "next/server"
 import { audit } from "@/lib/audit"
 import { createSession } from "@/lib/auth"
-import { avatarUrl, exchangeCode, fetchIdentity, fetchUser, isAdmin } from "@/lib/discord"
+import { avatarUrl, exchangeCode, fetchUser } from "@/lib/discord"
 import { loginConfigured } from "@/lib/env"
 import { createUserSession, getUserSession } from "@/lib/user-session"
 import { STATE_COOKIE, baseUrl, redirectUri } from "@/lib/oauth"
@@ -29,14 +30,15 @@ export async function GET(req: Request) {
       const me = await getUserSession()
       if (!me) return to("/login")
       const u = await fetchUser(await exchangeCode(code, redirectUri(req)))
+      if(process.env.SUPABASE_URL)await linkDiscord(String(me.roblox.id),me.roblox.username,u.id)
       await createUserSession({ ...me, discord: { id: u.id, username: u.username, avatar: avatarUrl(u) } })
       return to("/workspaces?discord=linked")
     } catch { return fail("discord") }
   }
   try {
     const token = await exchangeCode(code, redirectUri(req))
-    const { user, guilds } = await fetchIdentity(token)
-    if (!isAdmin(user.id, guilds)) return to("/admin/login?error=denied")
+    const user = await fetchUser(token)
+    if (!(await manual(user.id))) return to("/admin/login?error=denied")
     const me = { id: user.id, name: user.global_name || user.username, avatar: avatarUrl(user) }
     await createSession(me)
     await audit(me, "Signed in to the admin desk")

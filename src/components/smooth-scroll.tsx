@@ -7,6 +7,7 @@ export function SmoothScroll() {
   const lenis = useRef<Lenis | null>(null)
   const path = usePathname()
   useEffect(() => {
+    if (/^\/(demo|workspaces|admin)/.test(location.pathname)) return
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
     const l = new Lenis({ duration: 1.05, anchors: true })
     lenis.current = l

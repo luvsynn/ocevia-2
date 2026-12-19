@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import {Current} from "./ocean-hero"
 import Link from "next/link"
 import { AlertCircle } from "lucide-react"
 import { site } from "@/config/site"
@@ -14,7 +15,7 @@ export function AuthCard({ badge, title, subtitle, button, note, error, foot }: 
 }) {
   return (
     <section className="relative isolate flex min-h-[calc(100svh-3.5rem)] items-center justify-center overflow-hidden px-4 py-14 sm:px-6">
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(50%_55%_at_50%_30%,var(--primary)_0%,transparent_75%)] opacity-70" />
+      <Current/><div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(50%_55%_at_50%_30%,var(--primary)_0%,transparent_75%)] opacity-70" />
       <div className={`${rise} w-full max-w-[26rem] overflow-hidden rounded-2xl border bg-surface/90 shadow-[0_30px_80px_-30px_var(--glow)] backdrop-blur`}>
         <div aria-hidden className="relative h-44 overflow-hidden border-b border-dashed">
           <div className="absolute left-1/2 top-[3.6rem] -translate-x-1/2">

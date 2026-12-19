@@ -12,7 +12,6 @@ import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/com
 import { cn } from "@/lib/utils"
 
 type NavLink = { title: string; description: string; href: string; icon: string }
-const tabIcon: Record<string, string> = { Home: "home", Product: "grid", Explore: "globe", Company: "users", Pricing: "tag" }
 
 /** Small card under its tab. A highlight glides to whichever row you point at. */
 function Dropdown({ links }: { links: NavLink[] }) {
@@ -84,18 +83,18 @@ export function Nav() {
   return (
     <header ref={root} className="sticky top-0 z-40 border-b bg-background/85 backdrop-blur-md">
       <span aria-hidden className="scroll-bar" />
-      <div className="mx-auto flex h-14 max-w-[74rem] items-center justify-between px-4 lg:grid lg:grid-cols-[1fr_auto_1fr]">
-        <Link href="/" className="flex items-center gap-2.5 text-[15px] font-medium">
+      <div className="mx-auto flex h-[76px] max-w-[74rem] items-center justify-between px-4 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+        <Link href="/" className="flex items-center gap-2.5 text-xl tracking-tight font-semibold">
           <img src={site.logo} alt="" className="size-8 transition-transform duration-300 hover:-rotate-6" />
           <span className="max-[359px]:hidden">{site.name}</span>
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">
-          <div className="relative flex items-center gap-0.5 rounded-xl border bg-surface/50 p-1" onMouseLeave={leave}>
+          <div className="relative flex items-center gap-1 p-1" onMouseLeave={leave}>
             <span aria-hidden className="absolute inset-y-1 left-0 rounded-lg bg-white/[0.07] transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(.22,1,.36,1)]"
               style={{ width: ind?.w ?? 0, transform: `translateX(${ind?.x ?? 0}px)`, opacity: ind ? 1 : 0 }} />
             {tabs.map(t => {
-              const I = icon(tabIcon[t.label] ?? "star"), active = isActive(t)
+              const active = isActive(t)
               const dot = active && <span aria-hidden className="absolute -bottom-0.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-brand" />
               return (
                 <div key={t.label} ref={el => { refs.current[t.label] = el }} className="relative"
@@ -103,11 +102,11 @@ export function Nav() {
                   onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(o => (o === t.label ? null : o)) }}>
                   {t.links ? (<>
                     <button type="button" aria-expanded={open === t.label} aria-haspopup="true" onClick={() => setOpen(o => (o === t.label ? null : t.label))} className={cn(base, (active || open === t.label) && "text-foreground")}>
-                      <I aria-hidden className="size-4" />{t.label}<ChevronDown aria-hidden className={cn("size-3.5 transition-transform duration-300", open === t.label && "rotate-180")} />{dot}
+                      {t.label}<ChevronDown aria-hidden className={cn("size-3.5 transition-transform duration-300", open === t.label && "rotate-180")} />{dot}
                     </button>
                     {open === t.label && <Dropdown links={t.links} />}
                   </>) : (
-                    <Link href={t.href ?? "/"} className={cn(base, active && "text-foreground")}><I aria-hidden className="size-4" />{t.label}{dot}</Link>
+                    <Link href={t.href ?? "/"} className={cn(base, active && "text-foreground")}>{t.label}{dot}</Link>
                   )}
                 </div>
               )

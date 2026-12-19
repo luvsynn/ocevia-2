@@ -14,7 +14,7 @@ export async function GET(req: Request) {
   add("login", "Discord login", loginConfigured(),
     loginConfigured() ? "Client ID, secret and AUTH_SECRET are set." : "Set DISCORD_CLIENT_ID, DISCORD_CLIENT_SECRET and an AUTH_SECRET of 32+ characters.")
   add("admin", "Admin rule", adminRuleConfigured(),
-    adminRuleConfigured() ? "Administrators of your Discord server can sign in." : "Set DISCORD_GUILD_ID (or ADMIN_DISCORD_IDS).")
+    adminRuleConfigured() ? "Manual administrator access configured." : "Set ADMIN_DISCORD_IDS.")
 
   add("rbxlogin", "Roblox sign-in (guests)", robloxLoginConfigured(),
     robloxLoginConfigured() ? "Roblox client ID and secret are set." : "Set ROBLOX_CLIENT_ID and ROBLOX_CLIENT_SECRET so guests can sign up. Add the callback address shown below in your Roblox OAuth app.")
