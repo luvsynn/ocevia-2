@@ -1,4 +1,5 @@
 "use client"
+import {Glass} from "@/components/glass"
 import Image from "next/image"
 import Link from "next/link"
 import { useState } from "react"
@@ -43,7 +44,7 @@ export function Nav() {
   ))
   return (
     <header className="ocean-nav">
-      <div className="nav-capsule">
+      <Glass className="nav-capsule">
         <Link href="/" className="nav-brand">
           <Image src={site.logo} alt="" width={60} height={60} priority />
           {site.name}
@@ -76,7 +77,7 @@ export function Nav() {
             </SheetContent>
           </Sheet>
         </div>
-      </div>
+      </Glass>
     </header>
   )
 }

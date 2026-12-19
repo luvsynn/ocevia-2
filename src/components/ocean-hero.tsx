@@ -1,4 +1,5 @@
 "use client"
+import {Glass} from "@/components/glass"
 import Link from "next/link"
 import { useState } from "react"
 import {
@@ -141,7 +142,7 @@ export function OceanHero() {
             </Link>
           </div>
         </div>
-        <div className="preview">
+        <Glass className="preview">
           <div className="mock">
             <div className="mp">
               <div className="flex items-center gap-2">
@@ -180,7 +181,7 @@ export function OceanHero() {
               </article>
             </div>
           </div>
-        </div>
+        </Glass>
       </div>
     </section>
   )
